@@ -1,0 +1,16 @@
+# Node / Nest
+node_modules/
+dist/
+coverage/
+npm-debug.log*
+yarn-error.log*
+.tsbuildinfo
+# Env / secrets
+.env
+.env.*
+# Editor
+.vscode/
+.idea/
+.DS_Store
+# Docker
+docker-data/

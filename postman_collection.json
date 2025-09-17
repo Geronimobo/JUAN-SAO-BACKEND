@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "Juan Sao API",
+    "_postman_id": "abc123",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Seed",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:3000/auth/seed"
+      }
+    },
+    {
+      "name": "Login admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"admin1\", \"password\": \"1234\"}"
+        },
+        "url": "http://localhost:3000/auth/login"
+      }
+    },
+    {
+      "name": "Login slave",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"slave1\", \"password\": \"1234\"}"
+        },
+        "url": "http://localhost:3000/auth/login"
+      }
+    },
+    {
+      "name": "Tips",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/tips"
+      }
+    },
+    {
+      "name": "Feedback create",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"message\": \"Vi un Slave cerca del lab\"}"
+        },
+        "url": "http://localhost:3000/feedback"
+      }
+    },
+    {
+      "name": "Feedback list",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/feedback"
+      }
+    },
+    {
+      "name": "Victim create (SLAVE)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{SLAVE}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Dev A\", \"skills\": \"React, SQL\", \"status\": \"CAPTURED\"}"
+        },
+        "url": "http://localhost:3000/victims"
+      }
+    },
+    {
+      "name": "Victims mine (SLAVE)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{SLAVE}}"
+          }
+        ],
+        "url": "http://localhost:3000/victims/mine"
+      }
+    },
+    {
+      "name": "Victims list (ADMIN)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{ADMIN}}"
+          }
+        ],
+        "url": "http://localhost:3000/victims"
+      }
+    },
+    {
+      "name": "Leaderboard (ADMIN)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{ADMIN}}"
+          }
+        ],
+        "url": "http://localhost:3000/leaderboard"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "ADMIN",
+      "value": ""
+    },
+    {
+      "key": "SLAVE",
+      "value": ""
+    }
+  ]
+}
