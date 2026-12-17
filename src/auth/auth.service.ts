@@ -27,8 +27,8 @@ export class AuthService {
     if (existingAdmin) return { message: 'Already seeded' };
     const hash = await bcrypt.hash('1234', 10);
     await this.users.createUser('admin1', hash, Role.ADMIN);
-    await this.users.createUser('slave1', hash, Role.SLAVE);
+    await this.users.createUser('member1', hash, Role.MEMBER);
     await this.users.createUser('dev1', hash, Role.DEVELOPER);
-    return { message: 'Seeded admin1/slave1/dev1 with password 1234' };
+    return { message: 'Seeded admin1/member1/dev1 with password 1234' };
   }
 }
