@@ -1,27 +1,40 @@
-# Juan Sao API – Backend completo (First Deliverable)
+# Juan Sao API
 
-## Setup
-1) Copia `.env.example` a `.env` si quieres personalizar.
-2) DB:
+REST API built with NestJS and TypeScript, with authentication, role-based access control and interactive Swagger docs.
+
+## Stack
+
+- NestJS and TypeScript
+- PostgreSQL, run with Docker Compose
+- Swagger for API documentation
+
+## Running it
+
 ```bash
 docker compose up -d
-```
-3) Instala y levanta:
-```bash
-npm i
+npm install
 npm run start:dev
 ```
-Swagger: http://localhost:3000/docs
 
-## Flujo rápido
-- `POST /auth/seed` → admin1/slave1/dev1 (pass 1234)
-- `POST /auth/login`
-- SLAVE: `POST /victims`, `GET /victims/mine`
-- ADMIN: `GET /victims`, `GET /leaderboard`, `POST/GET /rewards`
-- Público: `GET /tips`, `POST/GET /feedback`
+Swagger UI is served at http://localhost:3000/docs
 
-## Test E2E
+Copy .env.example to .env first if you want to change the defaults.
+
+## Endpoints
+
+POST /auth/seed creates the database seed and three demo accounts. POST /auth/login returns a token.
+
+- Public: GET /tips, POST /feedback, GET /feedback
+- Authenticated user: POST /victims, GET /victims/mine
+- Admin: GET /victims, GET /leaderboard, POST /rewards, GET /rewards
+
+## Tests
+
+An end-to-end script covers the full flow:
+
 ```bash
 chmod +x test_api.sh
 ./test_api.sh
 ```
+
+A Postman collection is included as postman_collection.json
