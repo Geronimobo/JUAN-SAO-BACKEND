@@ -15,19 +15,19 @@ import { Role } from '../common/roles.enum';
 export class VictimsController {
   constructor(private readonly service: VictimsService) {}
 
-  @Roles(Role.SLAVE, Role.ADMIN)
+  @Roles(Role.MEMBER, Role.ADMIN)
   @Post() create(@Body() dto: CreateVictimDto, @Req() req: any) { return this.service.create(dto, req.user); }
 
   @Roles(Role.ADMIN)
   @Get() findAll() { return this.service.findAll(); }
 
-  @Roles(Role.SLAVE)
+  @Roles(Role.MEMBER)
   @Get('mine') findMine(@Req() req: any) { return this.service.findMine(req.user.id); }
 
-  @Roles(Role.ADMIN, Role.SLAVE, Role.DEVELOPER)
+  @Roles(Role.ADMIN, Role.MEMBER, Role.DEVELOPER)
   @Get(':id') findOne(@Param('id') id: string) { return this.service.findOne(id); }
 
-  @Roles(Role.ADMIN, Role.SLAVE)
+  @Roles(Role.ADMIN, Role.MEMBER)
   @Patch(':id') update(@Param('id') id: string, @Body() dto: UpdateVictimDto) { return this.service.update(id, dto); }
 
   @Roles(Role.ADMIN)
