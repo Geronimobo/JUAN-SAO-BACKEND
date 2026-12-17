@@ -36,7 +36,7 @@
       }
     },
     {
-      "name": "Login slave",
+      "name": "Login member",
       "request": {
         "method": "POST",
         "header": [
@@ -47,7 +47,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\"username\": \"slave1\", \"password\": \"1234\"}"
+          "raw": "{\"username\": \"member1\", \"password\": \"1234\"}"
         },
         "url": "http://localhost:3000/auth/login"
       }
@@ -71,7 +71,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\"message\": \"Vi un Slave cerca del lab\"}"
+          "raw": "{\"message\": \"Vi un sospechoso cerca del lab\"}"
         },
         "url": "http://localhost:3000/feedback"
       }
@@ -84,7 +84,7 @@
       }
     },
     {
-      "name": "Victim create (SLAVE)",
+      "name": "Victim create (MEMBER)",
       "request": {
         "method": "POST",
         "header": [
@@ -94,7 +94,7 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer {{SLAVE}}"
+            "value": "Bearer {{MEMBER}}"
           }
         ],
         "body": {
@@ -105,13 +105,13 @@
       }
     },
     {
-      "name": "Victims mine (SLAVE)",
+      "name": "Victims mine (MEMBER)",
       "request": {
         "method": "GET",
         "header": [
           {
             "key": "Authorization",
-            "value": "Bearer {{SLAVE}}"
+            "value": "Bearer {{MEMBER}}"
           }
         ],
         "url": "http://localhost:3000/victims/mine"
@@ -150,7 +150,7 @@
       "value": ""
     },
     {
-      "key": "SLAVE",
+      "key": "MEMBER",
       "value": ""
     }
   ]
